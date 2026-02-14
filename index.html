@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="page1">
+        <div class="valentine-box">
+            <h1 class="main-question">🌹 Will You Be My Valentine? 🌹</h1>
+            
+            <div class="button-container">
+                <button id="yesButton" class="btn-yes" onclick="sayYes()">YES 💝</button>
+                <button id="noButton" class="btn-no" onclick="makeYesBigger()">NO</button>
+            </div>
+            
+            <div id="heartAnimation" class="heart-animation"></div>
+        </div>
+    </div>
+
+    <script>
+        let yesSize = 1;
+        
+        function makeYesBigger() {
+            const yesBtn = document.getElementById('yesButton');
+            const noBtn = document.getElementById('noButton');
+            
+            yesSize += 0.3;
+            yesBtn.style.transform = `scale(${yesSize})`;
+            
+            // Random position for No button
+            const randomX = Math.floor(Math.random() * 200) - 100;
+            const randomY = Math.floor(Math.random() * 200) - 100;
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+            
+            // Add floating hearts
+            createHeart();
+        }
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.top = Math.random() * 100 + '%';
+            heart.style.fontSize = Math.random() * 30 + 20 + 'px';
+            heart.style.animation = 'floatHeart 2s ease-out';
+            heart.style.opacity = '0';
+            document.getElementById('heartAnimation').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 2000);
+        }
+        
+        function sayYes() {
+            window.location.href = 'main-page.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="closing-container">
+        <div class="romantic-closing">
+            <div class="floating-hearts">
+                <span>❤️</span>
+                <span>💖</span>
+                <span>💗</span>
+                <span>💓</span>
+                <span>💕</span>
+            </div>
+            
+            <h1 class="closing-title">My Dearest Valentine,</h1>
+            
+            <div class="love-letter">
+                <p class="letter-line">From the moment you said "Yes",</p>
+                <p class="letter-line">My world became complete.</p>
+                <p class="letter-line">Every memory we've made,</p>
+                <p class="letter-line">Every word we've shared,</p>
+                <p class="letter-line">Every song we've listened to,</p>
+                <p class="letter-line">And every flower that blooms,</p>
+                <p class="letter-line">Reminds me of how lucky I am.</p>
+                
+                <div class="special-message">
+                    <p class="big-message">Thank you for being my Valentine</p>
+                    <p class="big-message">Thank you for choosing me</p>
+                    <p class="big-message">I Love You, Now and Forever</p>
+                    <p class="big-message">💝 4EVER 💝</p>
+                </div>
+            </div>
+            
+            <div class="forever-promise">
+                <span class="promise">💞 Forever and Always 💞</span>
+            </div>
+            
+            <div class="signature">
+                <p>With all my love,</p>
+                <p class="name">Your One and Only Valentine 💌</p>
+            </div>
+            
+            <div class="closing-actions">
+                <button class="restart-btn" onclick="restart()">Start Our Story Again 🔄</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="petal-fall"></div>
+
+    <script>
+        function restart() {
+            window.location.href = 'index.html';
+        }
+        
+        // Create falling petals
+        function createPetals() {
+            for(let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.innerHTML = '🌸';
+                    petal.style.left = Math.random() * 100 + '%';
+                    petal.style.animationDuration = Math.random() * 5 + 5 + 's';
+                    petal.style.fontSize = Math.random() * 15 + 15 + 'px';
+                    petal.style.opacity = Math.random() * 0.5 + 0.3;
+                    document.querySelector('.petal-fall').appendChild(petal);
+                    
+                    setTimeout(() => petal.remove(), 10000);
+                }, i * 200);
+            }
+        }
+        
+        createPetals();
+        setInterval(createPetals, 5000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Beautiful Memories 📸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-page">
+        <button class="back-btn" onclick="location.href='main-page.html'">← Back</button>
+        
+        <div class="widget-content">
+            <h1 class="widget-title">📸 Our Beautiful Memories</h1>
+            <p class="widget-subtitle">6 precious moments with you</p>
+            
+            <div class="extended-photo-grid">
+                <div class="memory-card">
+                    <img src="images/foto2.jpeg" alt="First Meeting" ><br>
+                    <p>Ini pertama kali kita ketemu kalo kita ga main ini dan ga mutualan mungkin gbakal ampe titik skrg</p>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="images/foto1.jpeg" alt="First date" ><br>
+                    <p>foto ini pertama kali kita ketemu dan makan bareng waktu itu aku degdegan banget ternyata aslinya kamu ganteng bangett, sayangnya ga lama karna aku lagi kerja</p>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="images/foto3.jpeg" alt="Special Moment" > <br>
+                    <p>yang ini pertama kali kamu ajak aku kerumah, ngenalin aku sama semua keluarga kamu dirumah, dan ternyata banyak yang bilang kita miripp hihiii</p>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="images/foto4.jpeg" alt="Our Adventure" >
+                    <p>pertama kali kita photo box jujur canggungg karna kita mati gaya jadi gada yang bagus deh wkkwwkk tapi happyy sekalii</p>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="images/foto5.jpeg" alt="Sweet Memory" > <br>
+                    <p>ini kita mam waktu kamu baru sampai tasik sebelumnya kamu nunggu aku duluu lama karna tiba" motor dipake kwkkwk</p>
+                </div>
+                
+                <div class="memory-card">
+                    <img src="images/foto6.jpeg" alt="Romantic Night" >
+                    <p>kamu inget ini ga?? pertama kali kamu dapet ghostfin langsung narik lumba" ping yang aku mau trus dikasiin ke akuu senengg karna kamu selalu ngusahain apapun yang aku mau, makasih ya!</p>
+                </div>
+                  
+            <div class="floating-hearts-mini">
+                <span>❤️</span>
+                <span>💖</span>
+                <span>💗</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating hearts
+        setInterval(() => {
+            const hearts = document.querySelector('.floating-hearts-mini');
+            const heart = document.createElement('span');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'absolute';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animation = 'floatHeart 3s ease-out';
+            heart.style.fontSize = '20px';
+            hearts.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }, 500);
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Song 🎵</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-page">
+        <button class="back-btn" onclick="location.href='main-page.html'">← Back</button>
+        
+        <div class="widget-content">
+            <h1 class="widget-title">🎵 Our Special Melody</h1>
+            <p class="widget-subtitle">A song that reminds me of us</p>
+            
+            <div class="music-player-container">
+                <div class="cd-player">
+                    <div class="cd-art">
+                        <div class="cd-label">💝</div>
+                        <div class="cd-ring"></div>
+                    </div>
+                    
+                    <div class="song-info">
+                        <h2 class="song-name">"always"</h2>
+                        <p class="artist-name">daniel caesar</p>
+                    </div>
+                    
+                    <div class="music-visualizer">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                    
+                    <div class="music-controls-large">
+                        <button class="control-btn play-large" onclick="playMusic()">
+                            <span class="btn-icon">▶</span> Play Song
+                        </button>
+                        <button class="control-btn pause-large" onclick="pauseMusic()">
+                            <span class="btn-icon">⏸</span> Pause
+                        </button>
+                    </div>
+                    
+                    <div class="lyrics-container">
+                        <h3>🎤 Lyrics</h3>
+                        <div class="lyrics-content">
+                            <p>"Darling, you look perfect tonight</p>
+                            <p>Baby, baby, there will always be</p>
+                            <p>space for you and me, right where you left it</p>
+                            <p>And just maybe, enough time will pass</p>
+                            <p>We'll look back and laugh, just don't forget it</p>
+                            <p>And maybe I'm wrong for writing this song</p>
+                            <p>Losing my head over you</p>
+                            <p>And I'll be here, 'cause we both know how it goes</p>
+                            <p>I don't want things to change, I pray they stay the same always</p>
+                            <p>And I don't care if you're with somebody else</p>
+                            <p>I'll give you time and space, just know I'm not a phase</p>
+                            <p>I'm always, ways, ways</p>
+                            <p>Always, ways, ways</p>
+                            <p>I'm always, ways, ways</p>
+                            <p>Always, you can count on it, sure as the stars in the sky</p>
+                            <p>Always, you can count on it, sure as the sun will rise</p>
+                            <p>Always, my love for you ain't goin' nowhere</p>
+                            <p>Always, I will be here</p>
+                            <p>And maybe I'm wrong (hey, babe, you could)</p>
+                            <p>writing this song (write me a song)</p>
+                            <p>Losing my head over you</p>
+                            <p>And I'll be here, 'cause we both know how it goes</p>
+                            <p>I don't want things to change, I pray they stay the same always</p>
+                            <p>And I don't care if you're with somebody else</p>
+                            <p>I'll give you time and space, just know I'm not a phase</p>
+                            <p>I'm always, ways, ways</p>
+                            <p>Always, ways, ways</p>
+                            <p>I'm always, ways, ways</p>
+                            <p>Always, you can count on it, sure as the stars in the sky</p>
+                            <p>Always, you can count on it, sure as the sun will rise</p>
+                            <p>Always, my love for you ain't goin' nowhere</p>
+                            <p>Always, I will be here</p>
+                            <p class="lyrics-heart">❤️</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <audio id="mySong" src="music/Daniel Caesar - Always _Official Audio_.mp3"></audio>
+    <script>
+    const song = document.getElementById("mySong");
+
+    function playMusic() {
+        song.currentTime = 0;   // mulai dari awal lagi
+        song.play();            // lalu play
+
+        const bars = document.querySelectorAll('.bar');
+        bars.forEach(bar => {
+            bar.style.animation = 'visualize 1s ease-in-out infinite';
+        });
+    }
+    
+    function pauseMusic() {
+        song.pause();
+
+        const bars = document.querySelectorAll('.bar');
+        bars.forEach(bar => {
+            bar.style.animation = 'none';
+            bar.style.height = '30px';
+        });
+    }
+</script>
+</body>
+</html>

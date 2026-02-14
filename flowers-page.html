@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beautiful Flowers For You 🌸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="widget-page">
+        <button class="back-btn" onclick="location.href='main-page.html'">← Back</button>
+        
+        <div class="widget-content">
+            <h1 class="widget-title">🌸 Flowers That Bloom For You</h1>
+            <p class="widget-subtitle">Each flower carries my love for you</p>
+            
+            <div class="flower-garden" id="flowerGarden">
+                <!-- Flowers will be added via JavaScript -->
+            </div>
+            
+            <div class="flower-message">
+                <p class="flower-poem">Roses are red,</p>
+                <p class="flower-poem">Violets are blue,</p>
+                <p class="flower-poem">These flowers are beautiful,</p>
+                <p class="flower-poem">But not as beautiful as you.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createFlowerGarden() {
+            const garden = document.getElementById('flowerGarden');
+            const flowers = ['🌹', '🌸', '🌺', '🌷', '💐', '🌻', '🌼', '🌿'];
+            const colors = ['#ff6b6b', '#ff8787', '#ffa8a8', '#ffc9c9', '#ffe3e3'];
+            
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.className = 'garden-flower';
+                    flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.left = Math.random() * 100 + '%';
+                    flower.style.animationDelay = Math.random() * 5 + 's';
+                    flower.style.fontSize = Math.random() * 40 + 30 + 'px';
+                    flower.style.transform = `rotate(${Math.random() * 360}deg)`;
+                    garden.appendChild(flower);
+                }, i * 100);
+            }
+        }
+        
+        // Create falling petals
+        function createFallingPetals() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const petal = document.createElement('div');
+                    petal.className = 'falling-petal';
+                    petal.innerHTML = '🌸';
+                    petal.style.left = Math.random() * 100 + '%';
+                    petal.style.animationDuration = Math.random() * 4 + 3 + 's';
+                    petal.style.fontSize = Math.random() * 15 + 15 + 'px';
+                    petal.style.opacity = Math.random() * 0.6 + 0.2;
+                    document.body.appendChild(petal);
+                    
+                    setTimeout(() => petal.remove(), 7000);
+                }, i * 200);
+            }
+        }
+        
+        // Initialize
+        createFlowerGarden();
+        setInterval(createFallingPetals, 3000);
+        createFallingPetals();
+    </script>
+</body>
+</html>
